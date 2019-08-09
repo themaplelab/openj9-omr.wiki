@@ -1,4 +1,6 @@
 1. Merge
+1. Iterative method summaries which can be refined by abstract interpretation
+1. Queue based analysis of nested IDT nodes
 1. Fix nested loops. Make them not exponential.
 2. Finish method summaries (Erick)
 3. Keep incoming constraints that are loop invariant. // 0th approximation to loop invariants
