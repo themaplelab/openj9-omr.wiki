@@ -1,8 +1,8 @@
+1. Merge
 1. Fix nested loops. Make them not exponential.
 2. Finish method summaries (Erick)
 3. Keep incoming constraints that are loop invariant. // 0th approximation to loop invariants
-I.e. find the value of z in this code:
-
+   I.e. find the value of z in this code:
 ```
 class Example {
 
@@ -15,7 +15,6 @@ class Example {
     }
 }
 ```
-
 4. Keep incoming constraints that swap array positions. // the 1st order approximation
 
 ```
@@ -35,3 +34,8 @@ class Flowey {
 }
 ```
 
+5. Add constraints on branches (and change the semantics of branches such that the constraints propagated along those edges mimic the constraints imposed by the branch condition)
+6. Modeling return values
+7. Refinement of loops based on method summaries
+8. Comparing abstract environments (narrower or wider?)
+9. Making abstract interpreter base class
