@@ -6,4 +6,4 @@ for (i = 0; i < 10; i++) {
 }
 ```
 
-![](https://svgshare.com/s/EYM)
+<img src="https://svgshare.com/s/EYM" />
