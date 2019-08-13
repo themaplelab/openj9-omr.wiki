@@ -63,12 +63,30 @@ The first pass must be performed out in? Or does it?
 
 - Option 1
 Keep it exponential. There aren't that many passes, however, this will likely build up as the number of analyzed methods increases.
+
+
+
 - Option 2
 Perform the second pass over outside in
 - Option 3
 Perform the second pass inside out
 - Option 4
 Develop some way of picking the order dynamically based on what will yield the best results :( 
+
+
+Comparisons:
+
+```js
+var0 = 12;
+for (i = 0; i < 10; i++) {
+  var1 = 42
+  for (j = 0; j < 10; j++) {
+    print("hi");
+  }
+}
+```
+
+![](https://github.com/Spensaur-K/various-graphs/blob/master/eg4.svg)
 
 ### Further considerations
 Optimistic values
