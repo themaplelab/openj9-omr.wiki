@@ -81,7 +81,7 @@ for (i = 0; i < 10; i++) {
 ![](https://github.com/Spensaur-K/various-graphs/blob/master/eg4.svg)
 
 Option 1 and 4 are bad.
-Option 2 seems more intuitive than Option 3, however, we can construct cases where option 3 would yield more precise results.
+Option 2 seems more intuitive than Option 3, however, we can construct cases where option 3 would yield more precise results (maybe :) ).
 
 
 ### Further considerations
