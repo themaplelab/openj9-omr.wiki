@@ -28,3 +28,30 @@ If this variable must alias the value in the same variable array index i of all 
 This allows for the second pass over a region to have access to the invariant variables and the above example is improved:
 
 ![](https://github.com/Spensaur-K/various-graphs/blob/master/eg3.svg)
+
+This reduces the problem to determining whether a variable coming from a backedge (which was widened to ⊤ for the first pass) must-alias values coming into the region.
+To perform this analysis, we consider two strategies.
+
+1.
+
+The semantics of the abstract interpreter are altered as such: If a store (or another mutating operation) is performed on a slot in the variable array, then it is not safe to replace that variable with a value incoming into the region and we mark the slot as such. Otherwise, it is safe and we may replace this variable with a value more narrow than ⊤ on the second pass.
+
+2.
+
+We assign a unique number to each value we widen to ⊤ on the backedge. This number is preserved for operations that move variables around, but removed for operations which modify the variable's value.
+Because in the current implementation of the interpreter's semantics we reuse value objects unless they are modified, the current implementation works if we use the object's pointer value as its unique number.
+After the first pass of the region is complete, we compare the unique numbers of each of the values on the backedge to the values they had when the first pass was initially started. If any of them are the same, we may safely replace the values with the more narrow values from the edges incoming into the region.
+
+
+Differences between 1 and 2
+2. Will be able to capture everything 1 does in addition to cases where values get moved around but do not change.
+Example:
+```js
+z = 0
+for (i = 0; i < 10; i++) {
+   a = z
+   z = 3
+   z = a
+}
+```
+(1) would report that `z = ⊤` on loop exit, but (2) would report `z = 0`
