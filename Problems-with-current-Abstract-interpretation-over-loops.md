@@ -6,4 +6,4 @@ for (i = 0; i < 10; i++) {
 }
 ```
 
-<img src="https://svgshare.com/s/EYM" />
+![](https://raw.githubusercontent.com/Spensaur-K/various-graphs/master/eg1.svg)
