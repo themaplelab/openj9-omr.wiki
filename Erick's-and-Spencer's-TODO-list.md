@@ -41,3 +41,5 @@ class Flowey {
 7. Refinement of loops based on method summaries
 8. Comparing abstract environments (narrower or wider?)
 9. Making abstract interpreter base class
+10. Array semantics
+11. invokedynamic
