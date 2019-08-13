@@ -58,23 +58,17 @@ for (i = 0; i < 10; i++) {
 
 
 Issue 2.
-It is not clear what order we should perform first / second passes of regions. The current implementation will perform a number of passes exponential in the nesting depth of the loops (Eg. 3 loops is 8 passes, 4 is 16 passes).
-The first pass must be performed out in? Or does it?
+It is not clear what order we should perform first/second passes of regions. The current implementation will perform a number of passes exponential in the nesting depth of the loops (Eg. 3 loops is 8 passes, 4 is 16 passes).
+The following list of options assume that the first pass is performed on all regions before any second pass is run.
 
 - Option 1
 Keep it exponential. There aren't that many passes, however, this will likely build up as the number of analyzed methods increases.
-
-
-
 - Option 2
-Perform the second pass over outside in
+Limit # of passes to 2 per region and perform second pass of outer regions first
 - Option 3
-Perform the second pass inside out
+Limit # of passes to 2 per region and perform second pass of inner regions first
 - Option 4
 Develop some way of picking the order dynamically based on what will yield the best results :( 
-
-
-Comparisons:
 
 ```js
 var0 = 12;
@@ -88,5 +82,10 @@ for (i = 0; i < 10; i++) {
 
 ![](https://github.com/Spensaur-K/various-graphs/blob/master/eg4.svg)
 
+Option 1 and 4 are bad.
+Option 2 seems better than Option 3
+
+
 ### Further considerations
-Optimistic values
+Using ⊤ as the initial value for values coming form the backedge doesn't gain us much because most operations will always yield ⊤. It would be nice if we could optimistically use the same values for these values from the incoming edge. Then use the analysis considered in Issue one to determine whether this value is invalid (and should be widened to top) later on. This would give us more information after the first pass and it would make the ordering in issue 2 less relevant.
+If we substitute a value for ⊤ optimistically, we don't care whether it was incorrect to do so or not until we analyze an invoke statement later on.
