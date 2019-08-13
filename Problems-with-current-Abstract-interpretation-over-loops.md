@@ -6,7 +6,7 @@ Summary of how loops are handled
 
 Issues:
 
-1. Constraints that hold before a loop and are invariant within the loop are lost after the loop.
+Issue 1. Constraints that hold before a loop and are invariant within the loop are lost after the loop.
 ```js
 z = 0;
 for (i = 0; i < 10; i++) {
@@ -55,3 +55,20 @@ for (i = 0; i < 10; i++) {
 }
 ```
 (1) would report that `z = ⊤` on loop exit, but (2) would report `z = 0`
+
+
+Issue 2.
+It is not clear what order we should perform first / second passes of regions. The current implementation will perform a number of passes exponential in the nesting depth of the loops (Eg. 3 loops is 8 passes, 4 is 16 passes).
+The first pass must be performed out in? Or does it?
+
+- Option 1
+Keep it exponential. There aren't that many passes, however, this will likely build up as the number of analyzed methods increases.
+- Option 2
+Perform the second pass over outside in
+- Option 3
+Perform the second pass inside out
+- Option 4
+Develop some way of picking the order dynamically based on what will yield the best results :( 
+
+### Further considerations
+Optimistic values
