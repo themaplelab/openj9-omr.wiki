@@ -21,7 +21,7 @@ Before entering the region, the abstract state holds the constraint `z = 0`. Aft
 
 ![](https://github.com/Spensaur-K/various-graphs/blob/master/eg2.svg)
 
-If a variable does change inside a loop, it is likely and induction variable and we currently cannot approximate anything better than ⊤. We would like variables that do not change within a loop body to maintain their constraints after the loop.
+If a variable does change inside a loop, it is likely an induction variable and we currently cannot approximate anything better than ⊤. We would like variables that do not change within a loop body to maintain their constraints after the loop.
 
 We can modify the second pass over the loop to perform an additional analysis when merging the more refined abstract state from the back edge that checks whether it is safe to use the constraints for value before the loop.
 
